@@ -24,9 +24,13 @@ This package expects the following objects to exist in `ReplicatedStorage`:
 
 - `ReplicatedStorage.Types.PlayerData_Types`
 - `ReplicatedStorage.PlayerData.Migrations`
+- `ReplicatedStorage.Packages.PlayerData.PlayerData_Default`
 
 The module `PlayerData_Types` is required by the package to type-check player profile structures.
 The `Migrations` folder is scanned at runtime and each child `ModuleScript` is loaded as a migration.
+The `PlayerData_Default` module provides default values that example migrations can use when populating or normalizing profile data.
+
+A migration example is included at `src/Migrate/Migrate.Example.md`. It demonstrates how to load `PlayerData_Types`, use `PlayerData_Default`, and migrate profile data as the package evolves.
 
 ## Usage
 
@@ -46,4 +50,5 @@ local profile = store:StartSessionAsync("player_123")
 
 - `src/PlayerData_Manager/` contains the main manager, handlers, and core storage layer.
 - `src/Migrate/init.luau` loads and sorts migrations from `ReplicatedStorage.PlayerData.Migrations`.
+- `src/Migrate/Migrate.Example.md` contains a migration example showing how to use `PlayerData_Types` and `PlayerData_Default`.
 - `ReplicatedStorage.Types.PlayerData_Types` must define the expected profile interfaces used by the package.
