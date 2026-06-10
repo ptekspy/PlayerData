@@ -38,10 +38,10 @@ Require the package module from the exposed package path and use it in your Luau
 Adjust the require path to match your project layout.
 
 ```lua
-local PlayerData = require(path.to.PlayerData.PlayerData_Manager.init)
+local PlayerData = require(path.to.PlayerData.PlayerData_Manager)
 
-local store = PlayerData.New("MyStore", { Coins = 0 })
-local profile = store:StartSessionAsync("player_123")
+PlayerData.AdjustInt(player, "Currency.Gold", 5)
+PlayerData.AdjustInt(player, "Currency.Gold", -5)
 ```
 
 > Note: the example above assumes the package is mounted under `ReplicatedStorage.Packages.PlayerData` and the main manager is `PlayerData_Manager.init`. If your package root uses a different folder structure, update the require statement accordingly.
