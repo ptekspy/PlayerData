@@ -12,11 +12,15 @@ argon build
 
 ## Install
 
-Install the package with wally:
+Add the package to your project as a Git submodule:
 
 ```bash
-wally add ptekspy/PlayerData
+git submodule add https://github.com/ptekspy/PlayerData.git path/to/PlayerData
+git submodule update --init --recursive
 ```
+
+Consumer repositories pin the submodule commit, so update it to a release tag
+when adopting a new version.
 
 ## Requirements
 
