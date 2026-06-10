@@ -1,0 +1,12 @@
+[package]
+name = "ptekspy/playerdata"
+description = "Player Data"
+version = "1.0.0"
+license = "Apache-2.0"
+authors = ["ptekspy"]
+repository = "https://github.com/ptekspy/PlayerData"
+homepage = "https://github.com/ptekspy/PlayerData"
+keywords = ["PlayerData", "Roblox"]
+files = ["src"]
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
