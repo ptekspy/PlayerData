@@ -10,3 +10,6 @@ keywords = ["PlayerData", "Roblox"]
 files = ["src"]
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"
+
+[dev-dependencies]
+Utils = "ptekspy/utils@1.1.2"
