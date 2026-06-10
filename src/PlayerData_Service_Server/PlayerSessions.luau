@@ -2,7 +2,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local ProfileStore = require(ReplicatedStorage.Packages.ProfileStore)
-local Replica = require(ReplicatedStorage.Packages.Replica.ReplicaServer)
+local Replica = require(ReplicatedStorage.Packages.Replica.Server)
 
 local Logger = require(ReplicatedStorage.Packages.Logger)
 local Migrate = require(ReplicatedStorage.Packages.PlayerData.Migrate)

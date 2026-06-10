@@ -8,8 +8,8 @@ export type MigrationsLocal = {
 	Migrations: {
 		{
 			Version: number,
-			Up: (PlayerData_Types.IPlayerProfile) -> boolean,
-			Down: (PlayerData_Types.IPlayerProfile) -> boolean,
+			Up: (PlayerData_Types.PlayerProfile) -> boolean,
+			Down: (PlayerData_Types.PlayerProfile) -> boolean,
 		}
 	},
 }
@@ -29,19 +29,19 @@ table.sort(Local.Migrations, function(a, b)
 	return a.Version < b.Version
 end)
 
-local function getDataVersion(profile: PlayerData_Types.IPlayerProfile): number
+local function getDataVersion(profile: PlayerData_Types.PlayerProfile): number
 	local data = profile.Data :: any
 
 	return data.DataVersion or 0
 end
 
-local function setDataVersion(profile: PlayerData_Types.IPlayerProfile, version: number)
+local function setDataVersion(profile: PlayerData_Types.PlayerProfile, version: number)
 	local data = profile.Data :: any
 
 	data.DataVersion = version
 end
 
-function Migrate.Up(profile: PlayerData_Types.IPlayerProfile): boolean
+function Migrate.Up(profile: PlayerData_Types.PlayerProfile): boolean
 	local fromVersion = getDataVersion(profile)
 	local changed = false
 
@@ -59,7 +59,7 @@ function Migrate.Up(profile: PlayerData_Types.IPlayerProfile): boolean
 	return changed
 end
 
-function Migrate.Down(profile: PlayerData_Types.IPlayerProfile, targetVersion: number?): boolean
+function Migrate.Down(profile: PlayerData_Types.PlayerProfile, targetVersion: number?): boolean
 	local fromVersion = getDataVersion(profile)
 	local target = targetVersion or 0
 	local changed = false

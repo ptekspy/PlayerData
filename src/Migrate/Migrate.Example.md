@@ -8,7 +8,7 @@ local PlayerData_Default = require(ReplicatedStorage.Packages.PlayerData.PlayerD
 return {
 	Version = 1,
 
-	Up = function(profile: PlayerData_Types.IPlayerProfile): boolean
+	Up = function(profile: PlayerData_Types.PlayerProfile): boolean
 		local data = profile.Data :: any
 		local needsMigrating = false
 
@@ -32,7 +32,7 @@ return {
 		return needsMigrating
 	end,
 
-	Down = function(profile: PlayerData_Types.IPlayerProfile): boolean
+	Down = function(profile: PlayerData_Types.PlayerProfile): boolean
 		local data = profile.Data :: any
         local needsMigrating = false
 

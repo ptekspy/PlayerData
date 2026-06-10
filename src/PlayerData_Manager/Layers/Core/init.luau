@@ -5,10 +5,10 @@ local PlayerData_Types = require(ReplicatedStorage.Types.PlayerData_Types)
 local Local = {}
 local Shared = {}
 
-Local.Profiles = {} :: {[Player]: PlayerData_Types.IPlayerProfile}
-Local.Replicas = {} :: {[Player]: PlayerData_Types.IPlayerDataReplica}
+Local.Profiles = {} :: {[Player]: PlayerData_Types.PlayerProfile}
+Local.Replicas = {} :: {[Player]: PlayerData_Types.PlayerDataReplica}
 
-function Shared.GetProfile(player: Player): PlayerData_Types.IPlayerProfile
+function Shared.GetProfile(player: Player): PlayerData_Types.PlayerProfile
     return Local.Profiles[player]
 end
 
